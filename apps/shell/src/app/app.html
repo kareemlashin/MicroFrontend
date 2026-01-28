@@ -1,0 +1,31 @@
+<div class="app-container">
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">🏗️</span>
+      <span class="logo-text">{{ title }}</span>
+    </div>
+    <nav class="nav">
+      @for (item of navItems; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="active"
+          class="nav-link"
+        >
+          <span class="nav-icon">{{ item.icon }}</span>
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+    <div class="user-menu">
+      <span class="user-avatar">👤</span>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="footer">
+    <p>Micro Frontend Demo - Angular + Native Federation</p>
+  </footer>
+</div>
